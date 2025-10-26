@@ -1,0 +1,26 @@
+--- A simple PLA config for 1-to-1 mapping ---
+
+Logic: a -> x, b -> y, c -> z
+
+[Dimensions]
+INPUTS = 3
+PRODUCT_TERMS = 4
+OUTPUTS = 3
+
+[AND_ARRAY]
+
+a'  a   b'  b   c'  c
+
+0 1 0 0 0 0  # P1 = a
+0 0 0 1 0 0  # P2 = b
+0 0 0 0 0 1  # P3 = c
+1 0 1 0 0 0  # P4 = a'b' (unused)
+
+[OR_ARRAY]
+
+x   y   z
+
+1 0 0  # x = P1
+0 1 0  # y = P2
+0 0 1  # z = P3
+0 0 0  # P4 is not connected
